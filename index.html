@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ПОРОГ — архитектурное бюро. Проектируем дома, интерьеры и общественные пространства.">
+  <title>ПОРОГ — архитектурное бюро</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="hero" id="home">
+    <button class="menu-button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu" type="button">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="menu" aria-label="Основное меню" hidden>
+      <button class="menu-close" type="button" aria-label="Закрыть меню">ПОРОГ</button>
+      <ul>
+        <li><a href="#home">Проекты</a></li>
+        <li><a href="#home">Бюро</a></li>
+        <li><a href="#home">Услуги</a></li>
+        <li><a href="#home">Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="hero-copy">
+      <p class="eyebrow">Архитектурное бюро</p>
+      <h1>ПОРОГ</h1>
+      <p class="description">Проектируем дома, интерьеры и общественные пространства. Работаем со светом, материалом и переходами между внутренним и внешним.</p>
+    </div>
+    <p class="project">Дом вокруг сада /Мол /2025</p>
+  </main>
+  <script>
+    const button = document.querySelector('.menu-button');
+    const menu = document.querySelector('.menu');
+    const close = document.querySelector('.menu-close');
+    function setMenu(open) {
+      menu.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      if (open) close.focus();
+      else button.focus();
+    }
+    button.addEventListener('click', () => setMenu(menu.hidden));
+    close.addEventListener('click', () => setMenu(false));
+    menu.addEventListener('click', event => {
+      if (event.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !menu.hidden) setMenu(false);
+    });
+  </script>
+</body>
+</html>

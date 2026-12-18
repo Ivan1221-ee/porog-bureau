@@ -1,0 +1,86 @@
+@font-face {
+  font-family: "Inter Tight";
+  src: url("inter-tight.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; color: #fff; background: #222; font-family: "Inter Tight", Arial, sans-serif; }
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: url("hero.jpg") center center / cover no-repeat;
+  overflow: hidden;
+  --unit: calc(100vw / 1920);
+}
+.hero-copy {
+  position: absolute;
+  left: calc(40 * var(--unit));
+  bottom: calc(74 * var(--unit));
+}
+.eyebrow {
+  margin: 0 0 calc(18 * var(--unit));
+  font-size: calc(16 * var(--unit));
+  line-height: 1.4;
+}
+h1 {
+  margin: 0 0 calc(20 * var(--unit));
+  font-size: calc(90 * var(--unit));
+  font-weight: 400;
+  line-height: 1;
+}
+.description {
+  margin: 0;
+  max-width: calc(780 * var(--unit));
+  font-size: calc(20 * var(--unit));
+  line-height: 1.35;
+}
+.project {
+  position: absolute;
+  right: calc(40 * var(--unit));
+  bottom: calc(74 * var(--unit));
+  margin: 0;
+  font-size: calc(20 * var(--unit));
+  line-height: 1.35;
+}
+.menu-button {
+  position: absolute;
+  left: calc(86 * var(--unit));
+  top: 44%;
+  display: grid;
+  gap: calc(17 * var(--unit));
+  width: calc(60 * var(--unit));
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.menu-button span { display: block; height: max(2px, calc(3 * var(--unit))); background: #fff; }
+.menu {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  width: max(180px, calc(250 * var(--unit)));
+  background: rgba(15, 15, 15, .65);
+  padding: 12vh 4.5vw;
+  font-size: max(14px, calc(20 * var(--unit)));
+}
+.menu[hidden] { display: none; }
+.menu-close { background: transparent; padding: 0; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.menu ul { list-style: none; margin: 30vh 0 0; padding: 0; display: grid; gap: 24px; }
+.menu a { color: inherit; text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
+button:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
+
+@media (max-width: 760px) {
+  .hero { --unit: 0.75px; background-position: 45% center; }
+  .hero-copy { left: 20px; right: 20px; bottom: 86px; }
+  .eyebrow { font-size: 15px; }
+  h1 { font-size: clamp(54px, 13vw, 75px); }
+  .description { font-size: 16px; max-width: 440px; }
+  .menu-button { left: 20px; top: 36%; width: 43px; gap: 10px; }
+  .project { left: 20px; right: 20px; bottom: 24px; font-size: 15px; }
+}
