@@ -5,29 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ПОРОГ — архитектурное бюро. Проектируем дома, интерьеры и общественные пространства.">
   <title>ПОРОГ — архитектурное бюро</title>
+  <link rel="preload" href="hero.jpg" as="image">
   <link rel="preload" href="project-hero.jpg" as="image">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body data-view="home">
   <main>
-    <section class="home" aria-label="Архитектурное бюро ПОРОГ">
-      <img class="screen-image" src="hero.jpg" alt="">
-      <div class="hero-copy">
-        <p class="eyebrow">Архитектурное бюро</p>
-        <h1>ПОРОГ</h1>
-        <p class="description">Проектируем дома, интерьеры и общественные пространства. Работаем со светом, материалом и переходами между внутренним и внешним.</p>
-      </div>
-      <p class="project-caption">Дом вокруг сада /Мол /2025</p>
-    </section>
+    <img class="screen-image" src="hero.jpg" alt="">
+    <div class="shade" aria-hidden="true"></div>
 
-    <div class="project-scroll" id="project" inert>
-      <section class="project-cover" aria-labelledby="project-title">
-        <img class="screen-image" src="project-hero.jpg" alt="Гостиная с панорамным остеклением и видом на сад">
-        <h2 id="project-title" class="project-title">Дом вокруг сада</h2>
-      </section>
-      <article class="project-story" aria-label="О проекте">
-        <section class="story-row introduction">
+    <div class="identity">
+      <h1 class="brand"><button class="home-button" type="button" aria-label="ПОРОГ — главная"><img src="logo.svg" alt="ПОРОГ — Архитектурное бюро" width="247" height="77"></button></h1>
+      <span class="identity-divider" aria-hidden="true"></span>
+      <p class="description">Проектируем дома, интерьеры и общественные пространства.<br>Работаем со светом, материалом и переходами между внутренним и внешним.</p>
+      <h2 class="project-title" id="project-title">Дом вокруг сада</h2>
+    </div>
+    <p class="project-caption">Дом вокруг сада /Мол /2025</p>
+
+    <button class="menu-button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu" type="button">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="menu" aria-label="Основное меню" inert>
+      <button class="menu-projects" type="button" aria-controls="catalog" aria-expanded="false">Проекты</button>
+      <span aria-disabled="true">Бюро</span>
+      <span aria-disabled="true">Подход</span>
+      <span aria-disabled="true">Контакты</span>
+    </nav>
+
+    <nav class="catalog" id="catalog" aria-label="Каталог проектов" inert>
+      <ul class="project-list">
+        <li aria-disabled="true">Дом у канала</li>
+        <li><button class="open-project" type="button">Дом вокруг сада</button></li>
+        <li aria-disabled="true">Дом с мастерской</li>
+        <li aria-disabled="true">Квартира над площадью</li>
+        <li aria-disabled="true">Библиотека квартала</li>
+        <li aria-disabled="true">Школа у парка</li>
+        <li aria-disabled="true">Мастерские во дворе</li>
+        <li aria-disabled="true">Павильон встреч</li>
+      </ul>
+    </nav>
+
+    <nav class="project-neighbors" aria-label="Соседние проекты" inert>
+      <span aria-disabled="true">Дом у канала</span>
+      <span aria-disabled="true">Дом с мастерской</span>
+    </nav>
+
+    <div class="project-scroll" id="project" aria-labelledby="project-title" inert>
+      <article class="project-story">
+        <img class="project-cover" src="project-hero.jpg" alt="Гостиная с панорамным остеклением и видом на сад" width="869" height="489">
+        <section class="introduction">
           <div class="story-copy">
             <h2>Сад как центр</h2>
             <p>Два крыла дома образуют защищённое пространство сада. В одном расположены спальни, в другом — гостиная, кухня и столовая. Из общей части видны тихое крыло и деревья: сад помогает читать устройство дома изнутри.</p>
@@ -39,33 +66,30 @@
                 <span>2025</span>
               </div>
               <div class="facts-row">
-                <span>Объём работы:<br>Архитектура и интерьер</span>
+                <span>Объём работы: Архитектура<br>и интерьер</span>
                 <span>Материалы: Светлый кирпич,<br>дуб, известняк, стекло</span>
                 <span>218 м²</span>
               </div>
             </div>
           </div>
-          <img class="facade" src="garden-facade.jpg" alt="Дом со стороны сада" width="743" height="495">
+          <img class="entrance" src="entrance.jpg" alt="Вход и кирпичная стена" width="276" height="384">
         </section>
 
         <section class="story-row transitions">
-          <img class="corridor" src="corridor.jpg" alt="Остеклённая галерея к спальням" width="585" height="877">
           <div class="story-copy">
-            <h2>Переход вместо резкой границы</h2>
+            <h2>Переход вместо резкой<br>границы</h2>
             <p>Со стороны входа дом обращён к улице сдержанной кирпичной стеной. Внутри пространство постепенно раскрывается: за прихожей появляются свет, остеклённая галерея и вид на сад. В общей части большие раздвижные проёмы выходят на крытую террасу. Её глубокий навес создаёт промежуточное место между комнатой и открытым воздухом.</p>
-            <img class="entrance" src="entrance.jpg" alt="Вход и кирпичная стена" width="370" height="555">
           </div>
+          <img class="facade" src="garden-facade.jpg" alt="Дом со стороны сада" width="424" height="282">
         </section>
 
-        <section class="story-row materials">
-          <div class="story-copy">
-            <h2>Материал и повседневная жизнь</h2>
-            <p>Светлый кирпич определяет внешний объём и возвращается в видах из комнат. Известняковый пол объединяет общую часть и проходы, дубовая мебель добавляет тепла. Внутри немного разных материалов: важнее становятся их фактура, дневной свет и смена расстояний между человеком, стеной и садом.</p>
+        <section class="materials">
+          <div class="story-row materials-copy">
+            <h2>Материал и повседневная<br>жизнь</h2>
+            <p>Светлый кирпич определяет внешний объём и возвращается в видах из комнат. Известняковый пол объединяет общую часть и проходы, дубовая мебель добавляет тепла.</p>
           </div>
-          <img src="kitchen.jpg" alt="Кухня и столовая" width="743" height="495">
+          <img src="kitchen.jpg" alt="Кухня и столовая" width="868" height="578">
         </section>
-
-        <img class="panorama" src="living-room.jpg" alt="Гостиная и сад" width="1368" height="912">
 
         <section class="story-row contact">
           <div class="story-copy">
@@ -73,44 +97,15 @@
             <p>Расскажите об участке, доме или пространстве, которое хотите изменить.</p>
             <button type="button" class="contact-button" disabled>Связаться с бюро</button>
           </div>
-          <img src="bedroom.jpg" alt="Спальня с видом на сад" width="743" height="495">
+          <img src="bedroom.jpg" alt="Спальня с видом на сад" width="424" height="282">
         </section>
-
         <footer class="story-footer">
           <button type="button" class="scroll-top" aria-label="Вернуться к началу проекта">
-            <svg width="12" height="28" viewBox="0 0 12 28" fill="none" aria-hidden="true">
-              <path d="M6 27V1M1 6L6 1L11 6" stroke="currentColor"/>
-            </svg>
+            <svg width="12" height="28" viewBox="0 0 12 28" fill="none" aria-hidden="true"><path d="M6 27V1M1 6L6 1L11 6" stroke="currentColor"/></svg>
           </button>
         </footer>
       </article>
     </div>
-
-    <button class="menu-button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu" type="button">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav class="menu" id="menu" aria-label="Основное меню" inert>
-      <div class="menu-primary">
-        <button class="menu-home" type="button" aria-label="ПОРОГ — главная">ПОРОГ</button>
-        <button class="menu-projects" type="button" aria-controls="project" aria-expanded="false">Проекты</button>
-        <span class="menu-bureau" aria-disabled="true">Бюро</span>
-        <span class="menu-approach" aria-disabled="true">Подход</span>
-        <span class="menu-contacts" aria-disabled="true">Контакты</span>
-      </div>
-      <div class="menu-secondary" inert role="region" tabindex="0" aria-label="Каталог проектов">
-        <ul class="project-list">
-          <li aria-disabled="true">Дом вокруг сада</li>
-          <li class="menu-canal" aria-disabled="true">Дом у канала</li>
-          <li aria-disabled="true">Дом с мастерской</li>
-          <li aria-disabled="true">Квартира над площадью</li>
-          <li aria-disabled="true">Библиотека квартала</li>
-          <li aria-disabled="true">Школа у парка</li>
-          <li aria-disabled="true">Мастерские во дворе</li>
-          <li aria-disabled="true">Павильон встреч</li>
-        </ul>
-      </div>
-    </nav>
   </main>
 </body>
 </html>
