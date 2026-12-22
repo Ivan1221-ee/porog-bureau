@@ -199,6 +199,7 @@ body[data-view="catalog"] .catalog {
   top: -10px;
   margin: 0;
   font: 400 54px/1.4 "Inter Display", Arial, sans-serif;
+  letter-spacing: 1.65px;
   white-space: nowrap;
   opacity: 0;
   visibility: hidden;
@@ -273,7 +274,7 @@ body[data-view="project"] .project-scroll { opacity: 1; transform: translateX(0)
 .transitions h2 { margin-bottom: 44px; }
 .transitions .facade { margin-top: 7px; aspect-ratio: 424 / 282; }
 .materials { margin-top: 100px; }
-.materials-copy { margin-bottom: 32px; }
+.materials-copy { margin-bottom: 20px; }
 .materials-copy h2 { line-height: 1.2; }
 .materials img { aspect-ratio: 868 / 578; }
 .contact { margin-top: 100px; }
